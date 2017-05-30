@@ -14,6 +14,8 @@
 
  ### 4.1 Cài đặt
  - Ta sử dụng file loadjava.bat trong thư mục BIN của Oracle database instance:
+
   `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\jce-jdk13-152.jar`
+
   `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\ora-rsa-1.1.0.jar`
 
