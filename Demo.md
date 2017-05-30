@@ -18,4 +18,9 @@
   `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\jce-jdk13-152.jar`
 
   `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\ora-rsa-1.1.0.jar`
+ - Ta phải đăng ký ORA_RSA PL/SQL Package cho Oracle thông qua SQL plus hoặc SQL Developer:
+
+  `[extraction folder]/SetupFiles/Ora_RSA_Pack age.sql`
+
+  `[extraction folder]/SetupFiles/Ora_RSA_Pack age_Body.sql`  
 
