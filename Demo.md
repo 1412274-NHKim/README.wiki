@@ -22,5 +22,10 @@
 
   `[extraction folder]/SetupFiles/Ora_RSA_Pack age.sql`
 
-  `[extraction folder]/SetupFiles/Ora_RSA_Pack age_Body.sql`  
+  `[extraction folder]/SetupFiles/Ora_RSA_Pack age_Body.sql` 
+ - Ta cho user/schema cụ thể thực thi để có thể chạy được cơ chế đó:
+
+  `CALL dbms_java.grant_permission( 'user', 'SYS:java.security.SecurityPermission', 'putProviderProperty.BC', '' );`
+
+  `CALL dbms_java.grant_permission( 'user', 'SYS:java.security.SecurityPermission', 'insertProvider.BC', '' );  `
 
