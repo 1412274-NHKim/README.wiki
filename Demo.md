@@ -29,3 +29,13 @@
 
   `CALL dbms_java.grant_permission( 'user', 'SYS:java.security.SecurityPermission', 'insertProvider.BC', '' );  `
 
+ ### 4.2 Tạo chữ ký điện tử 
+ - Để tạo chữ ký điện tử cho một trường cụ thể thì ta càn có một RSA private key. 
+ - ORA RSA sẽ cast private key này thành dạng RAW và ghép vào dữ liệu cũng đã chuyển thành RAW.
+ - Sau đó ORA RSA sẽ áp dụng phương pháp hash cụ thể để biến đổi thông tin.
+
+ ### 4.3 Xác thực chữ ký điện tử 
+ - Để xác thực rằng chữ ký điện tử có chính xác hay không thì ta cần 3 thứ: dữ liệu input, chữ ký điện tử và RSA public key tương ứng dùng để giả mã.
+ - ORA RSA sẽ load dữ liệu của public key và tiến hành dùng key này để giải mã dữ liệu gửi đến, nếu giả mã được thì chứng thực được đúng do A gửi.
+   
+
