@@ -11,3 +11,9 @@
 ### 4. Áp dụng ký điện tử vào Oracle
 - Về mặt cơ bản thì Oracle không tích hợp loại mã hóa bất đối xứng (ví dụ như cơ chế RSA). Muốn sử dụng ta có thể cài đặt thêm package OraRSA giúp cho Oracle có thể áp dụng mã hóa RSA.
 - Ta có thể download bản xài thử tại https://www.didisoft.com/ora-rsa/
+
+ ### 4.1 Cài đặt
+ - Ta sử dụng file loadjava.bat trong thư mục BIN của Oracle database instance:
+  `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\jce-jdk13-152.jar`
+  `loadjava.bat -r -v – u user/pass [extraction folder]\SetupFiles\ora-rsa-1.1.0.jar`
+
