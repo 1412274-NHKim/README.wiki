@@ -9,7 +9,7 @@
 - Để an toàn và chống copy khóa bí mật một số nhà cung cấp dịch vụ lưu trữ khóa bí mật trong một thiết bị phần cứng chuyên dụng là USB Token hoặc SmartCard. Thiết bị này sẽ đảm bảo khóa bí mật được lưu trữ an toàn, không thể sao chép hay nhân bản được và cũng không thể bị virus phá hỏng.
 
 ### 3. Áp dụng ký điện tử vào Oracle
-- Về mặt cơ bản thì Oracle không tích hợp loại mã hóa bất đối xứng (ví dụ như cơ chế RSA). Muốn sử dụng ta có thể cài đặt thêm package OraRSA giúp cho Oracle có thể áp dụng mã hóa RSA.
+- Về mặt cơ bản thì Oracle không tích hợp loại mã hóa bất đối xứng (ví dụ như cơ chế RSA). Muốn sử dụng ta có thể cài đặt thêm package ORA RSA giúp cho Oracle có thể áp dụng mã hóa RSA.
 - Ta có thể download bản xài thử tại https://www.didisoft.com/ora-rsa/
 
  ### 3.1 Bối cảnh
