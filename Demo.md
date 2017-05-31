@@ -14,17 +14,27 @@
 
  ### 3.1 Bối cảnh
  - Ta cần xác định thông tin lương của nhân viên có phải do trưởng dự án thiết lập hay không. 
- - Ta sẽ áp dụng mã hóa cho trường lương của nhân viên trong bảng Nhan Vien.  
+ - Ta sẽ áp dụng mã hóa cho trường lương của nhân viên trong bảng Nhan Vien.
 
- ### 4.2 Tạo chữ ký điện tử 
- - Để tạo chữ ký điện tử cho trường lương thì ta càn có một RSA private key và key này sẽ do trưởng dự án giữ.
+ ### 3.2 Tạo chữ ký điện tử 
+ - Để tạo chữ ký điện tử cho thông tin lương thì ta càn có một RSA private key và key này sẽ do trưởng dự án giữ.
  - Trưởng dự án sẽ đưa cho các nhân viên thuộc dự án mình quản lý các public key dùng cho việc giải mã. 
- - Ta tiến hành cast private key này thành dạng RAW và ghép vào dữ liệu cũng đã chuyển thành RAW.
- - Sau đó áp dụng phương pháp hash cụ thể cho thông tin lương.
+ - Trưởng dự án sẽ tiến hành hash thông tin lương và dùng private key để mã hóa:
 
- ### 4.3 Xác thực chữ ký điện tử 
- - Để xác thực rằng chữ ký điện tử có chính xác hay không thì ta cần 3 thứ: dữ liệu lương, chữ ký điện tử và RSA public key tương ứng dùng để giả mã.
- - Khi nhân viên truy cập vào trường lương thì họ sẽ dùng thông tin public key do trưởng dự án mà mình tham gia để tiến hành giải mã trường lương.
- - Nếu giả mã được thì chứng thực được lương đó do chính trưởng dự án mà họ tham gia thiết lập và xem được lương, ngược lại thì không thể xem được.
+  `signature := ORA_RSA.SIGN(message => UTL_I18N.STRING_TO_RAW(data, 'AL32UTF8'),`
+                              `private_key => UTL_RAW.cast_to_raw(private_key),`
+                              `private_key_password => '',`
+                              `hash => ORA_RSA.HASH_SHA256);`
+
+ ### 3.3 Xác thực chữ ký điện tử 
+ - Để xác thực chữ ký điện tử thì ta cần 3 thứ: dữ liệu lương, chữ ký điện tử và RSA public key tương ứng dùng để giả mã.
+ - Khi nhân viên truy cập vào thông tin lương thì họ sẽ dùng thông tin public key do trưởng dự án mà mình tham gia đưa để tiến hành giải mã.
+ - Nếu giả mã được ta sẽ đem kết quả đi hash và so với thông tin lương hiện tại, nếu giống nhau thì xác định lương do trưởng dự án thiết lập.
+
+  `signature_check_result := ORA_RSA.VERIFY(message => UTL_I18N.STRING_TO_RAW(data, 'AL32UTF8'),` 
+                                             `signature => signature,` 
+                                             `public_key => DBMS_LOB.substr(public_key),`
+                                             `hash => ORA_RSA.HASH_SHA1);`
    
+
 
